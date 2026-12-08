@@ -22,9 +22,9 @@ steps:
     sonarQubeRunAnalysis: false
 - task: TomcatDeployment@1
   inputs:
-    TomcatUrl: 'http://172.206.226.108:8080/'
-    Username: 'tomcat'
-    Password: 'admin@123'
+    TomcatUrl: '$(URL)'
+    Username: '$(User)'
+    Password: '$(Password)'
     Warfile: 'target/myweb-8.7.4.war'
     Context: '/Badru-app'
     ServerVersion: '7OrAbove'
