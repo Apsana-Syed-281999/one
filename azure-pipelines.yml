@@ -1,0 +1,30 @@
+
+trigger:
+- master
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- task: Maven@4
+  inputs:
+    mavenPomFile: 'pom.xml'
+    goals: 'clean package'
+- task: NodeTaskRunnerInstaller@0
+  inputs:
+    nodeVersion: '6'
+    publishJUnitResults: true
+    testResultsFiles: '**/surefire-reports/TEST-*.xml'
+    javaHomeOption: 'JDKVersion'
+    mavenVersionOption: 'Default'
+    mavenAuthenticateFeed: false
+    effectivePomSkip: false
+    sonarQubeRunAnalysis: false
+- task: TomcatDeployment@1
+  inputs:
+    TomcatUrl: 'http://172.206.226.108:8080/'
+    Username: 'tomcat'
+    Password: 'admin@123'
+    Warfile: 'target/myweb-8.7.4.war'
+    Context: '/Badru-app'
+    ServerVersion: '7OrAbove'
