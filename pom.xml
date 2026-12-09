@@ -25,9 +25,9 @@
 
 	</dependencies>
 	<repositories>
-		<repository>
-  <id>mydevops-feed</id>
-  <url>https://pkgs.dev.azure.com/shaikmustafa8991/myproject/_packaging/mydevops-feed/maven/v1</url>
+<repository>
+  <id>myarti</id>
+  <url>https://pkgs.dev.azure.com/syedapsana281999/Apsana/_packaging/myarti/maven/v1</url>
   <releases>
     <enabled>true</enabled>
   </releases>
