@@ -36,9 +36,9 @@ steps:
     nodeVersion: '6'
 - task: TomcatDeployment@1
   inputs:
-    TomcatUrl: 'http://20.127.240.126:8080/'
-    Username: '$User'
-    Password: '$Password'
+    TomcatUrl: '$(URL)'
+    Username: '$(User)'
+    Password: '$(Password)'
     Warfile: 'target/myweb-8.7.4.war'
     Context: '/apsana-app'
     ServerVersion: '7OrAbove'
