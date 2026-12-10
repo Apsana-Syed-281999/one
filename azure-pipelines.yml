@@ -40,5 +40,5 @@ steps:
     Username: '$User'
     Password: '$Password'
     Warfile: 'target/myweb-8.7.4.war'
-    Context: 'apsana-app'
+    Context: '/apsana-app'
     ServerVersion: '7OrAbove'
