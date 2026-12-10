@@ -26,8 +26,8 @@
 	</dependencies>
 	<repositories>
 <repository>
-  <id>myarti</id>
-  <url>https://pkgs.dev.azure.com/syedapsana281999/Apsana/_packaging/myarti/maven/v1</url>
+  <id>aps-feed</id>
+  <url>https://pkgs.dev.azure.com/syedapsana281999/Apsana/_packaging/aps-feed/maven/v1</url>
   <releases>
     <enabled>true</enabled>
   </releases>
@@ -43,8 +43,8 @@
 		 </snapshotRepository>
 		
 <repository>
-  <id>myarti</id>
-  <url>https://pkgs.dev.azure.com/syedapsana281999/Apsana/_packaging/myarti/maven/v1</url>
+  <id>aps-feed</id>
+  <url>https://pkgs.dev.azure.com/syedapsana281999/Apsana/_packaging/aps-feed/maven/v1</url>
   <releases>
     <enabled>true</enabled>
   </releases>
