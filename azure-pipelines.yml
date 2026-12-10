@@ -15,7 +15,6 @@ steps:
     versionSpec: '11'
     jdkArchitectureOption: 'x64'
     jdkSourceOption: 'PreInstalled'
-
 - task: Maven@4
   inputs:
     mavenPomFile: 'pom.xml'
@@ -28,18 +27,18 @@ steps:
     mavenAuthenticateFeed: false
     effectivePomSkip: false
     sonarQubeRunAnalysis: true
-    sqMavenPluginVersionChoice: 'latest'
-- task: NodeTaskRunnerInstaller@0
-  inputs:
-    nodeVersion: '6'
+    sqMavenPluginVersionChoice: 'latest'    
 - task: SonarQubePublish@9
   inputs:
     pollingTimeoutSec: '300'
+- task: NodeTaskRunnerInstaller@0
+  inputs:
+    nodeVersion: '6'
 - task: TomcatDeployment@1
   inputs:
-    TomcatUrl: 'http://172.206.226.108:8080/'
-    Username: 'tomcat'
-    Password: 'admin@123'
+    TomcatUrl: '$URL'
+    Username: '$User'
+    Password: '$Password'
     Warfile: 'target/myweb-8.7.4.war'
-    Context: '/Badru-app'
+    Context: 'apsana-app'
     ServerVersion: '7OrAbove'
