@@ -15,10 +15,7 @@ steps:
     versionSpec: '11'
     jdkArchitectureOption: 'x64'
     jdkSourceOption: 'PreInstalled'
-- task: MavenAuthenticate@0
-  inputs:
-    artifactsFeeds: 'aps-feed'
-    mavenServiceConnections: 'aps-connection'
+
 - task: Maven@4
   inputs:
     mavenPomFile: 'pom.xml'
@@ -35,6 +32,10 @@ steps:
 - task: SonarQubePublish@9
   inputs:
     pollingTimeoutSec: '300'
+- task: MavenAuthenticate@0
+  inputs:
+    artifactsFeeds: 'aps-feed'
+    mavenServiceConnections: 'aps-connection'
 - task: NodeTaskRunnerInstaller@0
   inputs:
     nodeVersion: '6'
@@ -43,6 +44,6 @@ steps:
     TomcatUrl: '$(URL)'
     Username: '$(User)'
     Password: '$(Password)'
-    Warfile: 'target/myweb-8.7.5.war'
+    Warfile: 'target/myweb-8.7.6.war'
     Context: '/apsana-app'
     ServerVersion: '7OrAbove'
